@@ -1,11 +1,20 @@
 package com.pluralsight;
 
 public class Pizza extends Item {
-    public Pizza(String size, double price) {
-        super(size, price);
+    private Size pizzaSize;
+    public Pizza(Size pizzaSize) {
+        this.pizzaSize = pizzaSize;
     }
+    
     public double getPrice() {
-        double price = 5.0;
+        double price = 0.0;
+        if (this.pizzaSize == Size.SMALL) {
+            price = 8.50;
+        } else if (this.pizzaSize == Size.MEDIUM) {
+            price = 12.00;
+        } else if (this.pizzaSize == Size.LARGE) {
+            price = 16.50;
+        }
         return price;
     }
 
