@@ -1,6 +1,9 @@
 package com.pluralsight;
 
+import java.util.ArrayList;
+
 public class Pizza extends Item {
+    private ArrayList<String> toppings;
     private Size pizzaSize;
     public Pizza(Size pizzaSize) {
         this.pizzaSize = pizzaSize;
