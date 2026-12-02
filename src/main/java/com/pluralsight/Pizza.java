@@ -40,17 +40,17 @@ public class Pizza extends Item {
 
             try {
                 Cheese.valueOf(t.getName().toUpperCase());
-                if (t.getName().equals(Cheese.valueOf(name)) && this.pizzaSize == Size.SMALL) {
+                if (this.pizzaSize == Size.SMALL) {
                     cheesePrice += 0.75;
                     if (t.getQuantity() > 1) {
                         cheesePrice += 0.30;
                     }
-                } else if (t.getName().equals(Cheese.valueOf(name)) && this.pizzaSize == Size.MEDIUM) {
+                } else if (this.pizzaSize == Size.MEDIUM) {
                     cheesePrice += 1.50;
                     if (t.getQuantity() > 1) {
                         cheesePrice += 0.60;
                     }
-                } else if (t.getName().equals(Cheese.valueOf(name)) && this.pizzaSize == Size.LARGE) {
+                } else if (this.pizzaSize == Size.LARGE) {
                     cheesePrice += 2.25;
                     if (t.getQuantity() > 1) {
                         cheesePrice += 0.90;
@@ -62,23 +62,25 @@ public class Pizza extends Item {
         for (Topping t : toppings) {
             String name = t.getName().toUpperCase();
 
-                if (t.getName().equals(Meats.valueOf(name)) && this.pizzaSize == Size.SMALL) {
+            try {
+                Meats.valueOf(t.getName().toUpperCase());
+                if (this.pizzaSize == Size.SMALL) {
                     meatPrice += 1.00;
                     if (t.getQuantity() > 1) {
                         meatPrice += 0.50;
                     }
-                } else if (t.getName().equals(Meats.valueOf(name)) && this.pizzaSize == Size.MEDIUM) {
+                } else if (this.pizzaSize == Size.MEDIUM) {
                     meatPrice += 2.00;
                     if (t.getQuantity() > 1) {
                         meatPrice += 1.00;
                     }
-                } else if (t.getName().equals(Meats.valueOf(name)) && this.pizzaSize == Size.LARGE) {
+                } else if (this.pizzaSize == Size.LARGE) {
                     meatPrice += 3.00;
                     if (t.getQuantity() > 1) {
                         meatPrice += 1.50;
                     }
                 }
-
+            } catch (IllegalArgumentException e) {}
         }
 
         price = pizzaPrice + cheesePrice + meatPrice;
