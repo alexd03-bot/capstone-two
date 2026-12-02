@@ -1,23 +1,88 @@
 package com.pluralsight;
 
+import com.pluralsight.pizzaChoices.*;
+
 import java.util.ArrayList;
 
 public class Pizza extends Item {
-    private ArrayList<String> toppings;
+//    private Cheese cheese;
+//    private Crust crust;
+//    private Meats meat;
+//    private RegularToppings regTop;
+//    private Sauces sauce;
+//    private Sides side;
+    private ArrayList<Topping> toppings;
     private Size pizzaSize;
+
     public Pizza(Size pizzaSize) {
         this.pizzaSize = pizzaSize;
+        this.toppings = new ArrayList<>();
+    }
+    public void addTopping(String name, int quantity) {
+        this.toppings.add(new Topping(name, quantity));
     }
     
     public double getPrice() {
-        double price = 0.0;
+        double price = 0.00;
+        double pizzaPrice = 0.00;
+        double cheesePrice = 0.00;
+        double meatPrice = 0.00;
+
         if (this.pizzaSize == Size.SMALL) {
-            price = 8.50;
+            pizzaPrice += 8.50;
         } else if (this.pizzaSize == Size.MEDIUM) {
-            price = 12.00;
+            pizzaPrice += 12.00;
         } else if (this.pizzaSize == Size.LARGE) {
-            price = 16.50;
+            pizzaPrice += 16.50;
         }
+        for (Topping t : toppings) {
+            String name = t.getName().toUpperCase();
+
+            try {
+                Cheese.valueOf(t.getName().toUpperCase());
+                if (t.getName().equals(Cheese.valueOf(name)) && this.pizzaSize == Size.SMALL) {
+                    cheesePrice += 0.75;
+                    if (t.getQuantity() > 1) {
+                        cheesePrice += 0.30;
+                    }
+                } else if (t.getName().equals(Cheese.valueOf(name)) && this.pizzaSize == Size.MEDIUM) {
+                    cheesePrice += 1.50;
+                    if (t.getQuantity() > 1) {
+                        cheesePrice += 0.60;
+                    }
+                } else if (t.getName().equals(Cheese.valueOf(name)) && this.pizzaSize == Size.LARGE) {
+                    cheesePrice += 2.25;
+                    if (t.getQuantity() > 1) {
+                        cheesePrice += 0.90;
+                    }
+                }
+            } catch (IllegalArgumentException e) {}
+        }
+
+        for (Topping t : toppings) {
+            String name = t.getName().toUpperCase();
+
+                if (t.getName().equals(Meats.valueOf(name)) && this.pizzaSize == Size.SMALL) {
+                    meatPrice += 1.00;
+                    if (t.getQuantity() > 1) {
+                        meatPrice += 0.50;
+                    }
+                } else if (t.getName().equals(Meats.valueOf(name)) && this.pizzaSize == Size.MEDIUM) {
+                    meatPrice += 2.00;
+                    if (t.getQuantity() > 1) {
+                        meatPrice += 1.00;
+                    }
+                } else if (t.getName().equals(Meats.valueOf(name)) && this.pizzaSize == Size.LARGE) {
+                    meatPrice += 3.00;
+                    if (t.getQuantity() > 1) {
+                        meatPrice += 1.50;
+                    }
+                }
+
+        }
+
+        price = pizzaPrice + cheesePrice + meatPrice;
+
         return price;
     }
 
