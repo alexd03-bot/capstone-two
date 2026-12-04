@@ -92,16 +92,32 @@ public class Pizza extends Item {
         }
 
 // break
-
         price = pizzaPrice + cheesePrice + meatPrice;
 
         return price;
     }
 
     public String toString() {
-        Size size = null;
-        double price = 0.00;
-        return   size + " - $" + price;
+        String result = "";
+        if (toppings != null && !toppings.isEmpty()) {
+            result += " with: ";
+            for (int i = 0; i < toppings.size(); i++) {
+                Topping t = toppings.get(i);
+
+                result += t.getName();
+                if (t.getQuantity() > 1) {
+                    result += "(" + t.getQuantity() + ")";
+                }
+
+                if (i < toppings.size()) {
+                    result += ", ";
+                }
+            }
+        } else {
+            result += "no toppings";
+        }
+
+        return pizzaSize + result + ": $" + getPrice();
     }
 
 }

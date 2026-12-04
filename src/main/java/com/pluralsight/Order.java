@@ -3,7 +3,7 @@ package com.pluralsight;
 import java.util.ArrayList;
 
 public class Order {
-    private ArrayList<Item> order;
+    private static ArrayList<Item> order;
 
     public Order() {
         this.order = new ArrayList<>();
@@ -19,9 +19,8 @@ public class Order {
     public void addKnots(GarlicKnots knots) {
             this.order.add(knots);
     }
-    public static String toString() {
+    public String toString() {
         String result = "Order Details:\n";
-
         for (Item i : order) {
             result += i.toString() + "\n";
         }

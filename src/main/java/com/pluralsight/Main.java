@@ -6,13 +6,13 @@ import com.pluralsight.pizzaChoices.Meats;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import static com.pluralsight.pizzaChoices.Cheese.*;
+
 public class Main {
     private static Order order = new Order();
     public static void main(String[] args) {
 
         welcome();
-
-
 
     }
     public static void welcome() {
@@ -168,18 +168,21 @@ public class Main {
         System.out.println("""
                                         Cheeses:
         MOZZARELLA, PARMESAN, RICOTTA, GOAT CHEESE, FETA
-        What do you want?: (cheese, how much[extra]
-        )""");
+        What do you want?: """);
         String cheeseChoice = scanner.next();
+
+        cheeseChoice = cheeseChoice.toUpperCase();
         boolean choice = false;
         for (Cheese c : Cheese.values()) {
-            if (c.name().equalsIgnoreCase(cheeseChoice)) {
+            if (Cheese.values().equals(cheeseChoice)) {
                 choice = true;
+                System.out.println("Good choice.");
                 p.addTopping(cheeseChoice, 1);
                 addNewTopping(p);
-                break;
-            }  else {
+
+            }  if (choice = false) {
                 System.out.println("We ain't got that.");
+                cheeseTop(p);
             }
         }
     }
@@ -222,7 +225,7 @@ public class Main {
     }
 
     private static void checkout() {
-        System.out.println("\n" + Order.toString() + ": " + "$" + order.getTotal());
+        System.out.println("\n" + order + ": " + "$" + order.getTotal());
     }
 
 

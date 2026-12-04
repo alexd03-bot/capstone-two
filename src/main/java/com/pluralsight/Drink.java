@@ -22,9 +22,7 @@ public class Drink extends Item {
         return drinkPrice;
     }
     public String toString() {
-        Size size = null;
-        double drinkPrice = 0.00;
-        return   size + " - $" + drinkPrice;
+        return  flavor + ", " + drinkSize + ": $" + getPrice();
     }
 
 }
