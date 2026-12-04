@@ -169,21 +169,23 @@ public class Main {
                                         Cheeses:
         MOZZARELLA, PARMESAN, RICOTTA, GOAT CHEESE, FETA
         What do you want?: """);
-        String cheeseChoice = scanner.next();
+        String cheeseChoice = scanner.next().toUpperCase();
 
-        cheeseChoice = cheeseChoice.toUpperCase();
         boolean choice = false;
         for (Cheese c : Cheese.values()) {
-            if (Cheese.values().equals(cheeseChoice)) {
+
+            if (c.name().equals(cheeseChoice)) {
                 choice = true;
                 System.out.println("Good choice.");
                 p.addTopping(cheeseChoice, 1);
                 addNewTopping(p);
+                break;
 
-            }  if (choice = false) {
+            } else {
                 System.out.println("We ain't got that.");
                 cheeseTop(p);
             }
+
         }
     }
 
