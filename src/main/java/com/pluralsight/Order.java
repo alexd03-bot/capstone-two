@@ -16,6 +16,18 @@ public class Order {
         this.order.add(pizza);
     }
 
+    public void addKnots(GarlicKnots knots) {
+            this.order.add(knots);
+    }
+    public static String toString() {
+        String result = "Order Details:\n";
+
+        for (Item i : order) {
+            result += i.toString() + "\n";
+        }
+
+        return result;
+    }
 
     public double getTotal() {
         double total= 0.0;

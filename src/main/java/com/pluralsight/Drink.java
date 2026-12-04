@@ -8,15 +8,23 @@ public class Drink extends Item {
         this.flavor = flavor;
         this.drinkSize = drinkSize;
     }
+    
+    @Override
     public double getPrice() {
-        double price = 0.0;
+        double  drinkPrice = 0.0;
         if (this.drinkSize == Size.SMALL) {
-            price = 2.00;
+            drinkPrice = 2.00;
         } else if (this.drinkSize == Size.MEDIUM) {
-            price = 2.50;
+            drinkPrice = 2.50;
         } else if (this.drinkSize == Size.LARGE) {
-            price = 3.00;
+            drinkPrice = 3.00;
         }
-        return price;
+        return drinkPrice;
     }
+    public String toString() {
+        Size size = null;
+        double drinkPrice = 0.00;
+        return   size + " - $" + drinkPrice;
+    }
+
 }

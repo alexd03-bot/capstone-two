@@ -21,12 +21,15 @@ public class Pizza extends Item {
     public void addTopping(String name, int quantity) {
         this.toppings.add(new Topping(name, quantity));
     }
-    
+
+    @Override
     public double getPrice() {
         double price = 0.00;
         double pizzaPrice = 0.00;
         double cheesePrice = 0.00;
         double meatPrice = 0.00;
+
+// break
 
         if (this.pizzaSize == Size.SMALL) {
             pizzaPrice += 8.50;
@@ -35,29 +38,34 @@ public class Pizza extends Item {
         } else if (this.pizzaSize == Size.LARGE) {
             pizzaPrice += 16.50;
         }
+
+// break
+
         for (Topping t : toppings) {
             String name = t.getName().toUpperCase();
 
             try {
                 Cheese.valueOf(t.getName().toUpperCase());
                 if (this.pizzaSize == Size.SMALL) {
-                    cheesePrice += 0.75;
+                    cheesePrice = 0.75;
                     if (t.getQuantity() > 1) {
                         cheesePrice += 0.30;
                     }
                 } else if (this.pizzaSize == Size.MEDIUM) {
-                    cheesePrice += 1.50;
+                    cheesePrice = 1.50;
                     if (t.getQuantity() > 1) {
                         cheesePrice += 0.60;
                     }
                 } else if (this.pizzaSize == Size.LARGE) {
-                    cheesePrice += 2.25;
+                    cheesePrice = 2.25;
                     if (t.getQuantity() > 1) {
                         cheesePrice += 0.90;
                     }
                 }
             } catch (IllegalArgumentException e) {}
         }
+
+// break
 
         for (Topping t : toppings) {
             String name = t.getName().toUpperCase();
@@ -83,9 +91,17 @@ public class Pizza extends Item {
             } catch (IllegalArgumentException e) {}
         }
 
+// break
+
         price = pizzaPrice + cheesePrice + meatPrice;
 
         return price;
+    }
+
+    public String toString() {
+        Size size = null;
+        double price = 0.00;
+        return   size + " - $" + price;
     }
 
 }
