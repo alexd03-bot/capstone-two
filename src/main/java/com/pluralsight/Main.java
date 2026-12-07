@@ -160,6 +160,7 @@ public class Main {
             }  else {
                 System.out.println("We ain't got that.");
             }
+            //insert fix
         }
     }
 
@@ -185,7 +186,7 @@ public class Main {
                 System.out.println("We ain't got that.");
                 cheeseTop(p);
             }
-
+//insert fix
         }
     }
 
